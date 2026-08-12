@@ -1,0 +1,34 @@
+name: Validate plugins
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.12.2"
+          enable-cache: true
+      - name: Install Python
+        run: uv python install 3.13
+      - name: Validate plugin manifests and skill frontmatter
+        run: uv run --with jsonschema==4.26.0 python scripts/validate.py
+      - name: Validate skills
+        run: |
+          for skill in skills/*; do
+            uvx --from skills-ref==0.1.1 agentskills validate "$skill"
+          done

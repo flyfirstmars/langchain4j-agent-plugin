@@ -1,0 +1,21 @@
+{
+  "name": "langchain4j",
+  "version": "1.0.0",
+  "description": "LangChain4j skills for agent design and orchestration patterns, MCP client integration, official/Azure OpenAI SDK usage, code review, and project scaffolding on LangChain4j 1.18.1 / 1.18.1-beta28.",
+  "author": {
+    "name": "Natig Kurbanov"
+  },
+  "license": "MIT",
+  "keywords": [
+    "langchain4j",
+    "java",
+    "ai-agents",
+    "mcp",
+    "llm",
+    "rag"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "LangChain4j Skills"
+  }
+}
